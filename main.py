@@ -686,7 +686,7 @@ class ShowImage:
         B = rgb[:, :, 2]
 
         gray = 0.299 * R + 0.587 * G + 0.114 * B
-        c = self.window.contrastSlider.value() / 10
+        c = (30 - self.window.contrastSlider.value()) / 10
 
         result = gray * c
         result = np.clip(result, 0, 255).astype(np.uint8)
